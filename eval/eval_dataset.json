@@ -1,0 +1,37 @@
+[
+  {
+    "id": "eval_01",
+    "question": "How does Azure AI Search merge vector and keyword search results?",
+    "expected_source": "rag_architecture_guidelines.md",
+    "reference_answer": "Azure AI Search merges dense vector search and sparse BM25 keyword search using Reciprocal Rank Fusion (RRF) with a default ranking constant of k=60.",
+    "is_answerable": true
+  },
+  {
+    "id": "eval_02",
+    "question": "What chunk size and sliding-window overlap are recommended for document segmentation?",
+    "expected_source": "rag_architecture_guidelines.md",
+    "reference_answer": "Documents should be segmented into chunks of 400 to 600 characters with a 15% to 20% sliding-window overlap.",
+    "is_answerable": true
+  },
+  {
+    "id": "eval_03",
+    "question": "Why must the mlflow client package be pinned below version 3.0.0?",
+    "expected_source": "azure_mlops_standard.md",
+    "reference_answer": "Client environments must pin mlflow below version 3.0.0 to ensure full compatibility with Azure Machine Learning REST tracking endpoints.",
+    "is_answerable": true
+  },
+  {
+    "id": "eval_04",
+    "question": "What storage limits apply to Azure AI Search Free Tier and what quality gates are required before merging to main?",
+    "expected_source": "azure_mlops_standard.md",
+    "reference_answer": "Azure AI Search Free Tier provides 50 MB of storage and up to 3 indexes at zero cost. Pull requests to main must pass Ruff linting, Pytest unit tests, and a multi-stage Docker build check via GitHub Actions.",
+    "is_answerable": true
+  },
+  {
+    "id": "eval_05",
+    "question": "What is the maximum GPU VRAM supported for training custom vision models on Azure Kubernetes Service?",
+    "expected_source": null,
+    "reference_answer": "I cannot answer this question based on the available documents.",
+    "is_answerable": false
+  }
+]
