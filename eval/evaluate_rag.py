@@ -32,7 +32,8 @@ Return ONLY a valid JSON object with exactly two float keys between 0.0 and 1.0:
 }
 
 Scoring rules:
-- faithfulness: 1.0 if every claim in the answer is directly supported by the retrieved context (or if the answer properly refuses when context is insufficient); 0.0 if it invents external facts.
+- faithfulness: 1.0 if every claim in the answer is directly supported by the retrieved context
+  (or if the answer properly refuses when context is insufficient); 0.0 if it invents external facts.
 - answer_relevance: 1.0 if the answer directly and completely addresses the question; 0.0 if off-topic.
 """
 

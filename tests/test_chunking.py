@@ -1,6 +1,7 @@
 """Unit tests for text cleaning, chunking boundaries, and deterministic IDs."""
 
 import pytest
+
 from src.ingest import build_deterministic_id, chunk_text, clean_text
 
 
