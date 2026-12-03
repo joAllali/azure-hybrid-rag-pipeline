@@ -3,21 +3,18 @@ azure-storage-blob>=12.20.0
 azure-search-documents>=11.5.1
 azure-identity>=1.17.1
 azure-ai-ml>=1.19.0
-
 # Experiment tracking (pinned below 3.0 for Azure ML REST compatibility)
 mlflow>=2.14.0,<3.0.0
-
 # Embeddings & document parsing
 sentence-transformers>=3.0.1
 pypdf>=4.3.1
-
 # LLM client (OpenAI-compatible for GitHub Models / Groq) & API serving
 openai>=1.40.0
 fastapi>=0.112.0
 uvicorn[standard]>=0.30.6
 pydantic-settings>=2.4.0
 python-dotenv>=1.0.1
-
 # Testing & linting
 pytest>=8.3.2
-ruff>=0.6.0azureml-mlflow>=1.56.0
+ruff>=0.6.0
+azureml-mlflow>=1.56.0
