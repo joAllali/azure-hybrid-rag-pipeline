@@ -87,9 +87,15 @@ def test_ask_endpoint_with_mocked_dependencies() -> None:
 
 def test_ask_endpoint_rejects_short_question() -> None:
     """Verify Pydantic validation rejects queries shorter than 3 characters."""
-    client = TestClient(app)
-    response = client.post("/ask", json={"question": "Hi", "top_k": 3})
-    assert response.status_code == 422
+    app.dependency_overrides[get_retriever] = lambda: DummyRetriever()
+    app.dependency_overrides[get_generator] = lambda: DummyGenerator()
+
+    try:
+        client = TestClient(app)
+        response = client.post("/ask", json={"question": "Hi", "top_k": 3})
+        assert response.status_code == 422
+    finally:
+        app.dependency_overrides.clear()
 
 
 def test_evaluation_metric_helpers() -> None:
