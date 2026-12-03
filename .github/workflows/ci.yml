@@ -61,6 +61,17 @@ jobs:
             -e AZURE_SEARCH_INDEX_NAME="rag-hybrid-index" \
             -e LLM_MODEL_NAME="llama-3.3-70b-versatile" \
             azure-hybrid-rag-api:${{ github.sha }}
-          sleep 3
-          curl --fail --silent http://127.0.0.1:8000/health | grep '"status":"healthy"'
+
+          for i in $(seq 1 15); do
+            if curl --fail --silent http://127.0.0.1:8000/health | grep -q '"status":"healthy"'; then
+              echo "Container /health check succeeded!"
+              docker rm -f rag-smoke-test
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Container /health check timed out. Container logs:"
+          docker logs rag-smoke-test
           docker rm -f rag-smoke-test
+          exit 1
